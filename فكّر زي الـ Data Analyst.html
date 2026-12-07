@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>فكّر زي الـ Data Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f5ff;--fg:#14122e;--mut:#5d5a7d;--card:#fff;--bd:#e0ddf5;--a1:#5b4bff;--a2:#00a9c9;--a3:#6fbf00;--a4:#ff4d6d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07060f;--fg:#f1efff;--mut:#9b97c4;--card:#100e22;--bd:#25214a;--a1:#7c6cff;--a2:#27e1ff;--a3:#b6ff4d;--a4:#ff6b8b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#07060f;--fg:#f1efff;--mut:#9b97c4;--card:#100e22;--bd:#25214a;--a1:#7c6cff;--a2:#27e1ff;--a3:#b6ff4d;--a4:#ff6b8b;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Cairo,"Segoe UI",Tahoma,sans-serif;line-height:1.8;overflow-x:hidden}
+#bar{position:fixed;top:0;right:0;height:3px;width:0;background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3));z-index:50}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;display:flex;gap:6px;align-items:center;padding:10px 4vw;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd);overflow-x:auto}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:41}
+nav b{font-weight:900;margin-left:auto;white-space:nowrap;background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav a{color:var(--mut);text-decoration:none;font-size:14px;padding:4px 12px;border-radius:99px;white-space:nowrap;transition:.25s}nav a:hover{background:var(--card);color:var(--fg)}
+nav button{background:var(--card);border:1px solid var(--bd);color:var(--fg);border-radius:99px;width:34px;height:34px;cursor:pointer;flex:none}
+section{position:relative;padding:96px 5vw}.w{max-width:1080px;margin:auto}
+.k{color:var(--a1);font-weight:800;letter-spacing:.5px;font-size:14px}
+h2{font-size:clamp(28px,4.6vw,50px);line-height:1.25;margin:4px 0 28px;font-weight:900}
+.rv{opacity:0;transform:translateY(44px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+.gt{background:linear-gradient(110deg,var(--a1),var(--a2),var(--a3),var(--a1));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite}
+@keyframes sh{to{background-position:-250% 0}}
+#top{min-height:94vh;display:flex;align-items:center;overflow:hidden}
+.o{position:absolute;border-radius:50%;filter:blur(90px);opacity:.45;animation:fl 14s ease-in-out infinite alternate}
+.o1{width:420px;height:420px;background:var(--a1);top:-80px;left:-60px}.o2{width:380px;height:380px;background:var(--a2);bottom:-60px;right:8%;animation-delay:-5s}.o3{width:260px;height:260px;background:var(--a4);top:35%;left:42%;opacity:.25;animation-delay:-9s}
+@keyframes fl{to{transform:translate(70px,-50px) scale(1.2)}}
+#top h1{font-size:clamp(40px,8.5vw,104px);line-height:1.1;margin:10px 0 18px;font-weight:900}
+.sub{font-size:clamp(17px,2.2vw,24px);color:var(--mut);max-width:760px}
+.ch{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0}.ch span{padding:6px 18px;border:1px solid var(--bd);border-radius:99px;background:var(--card);font-weight:600;font-size:14px}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:34px}
+.st div{padding:18px;border-radius:20px;background:var(--card);border:1px solid var(--bd)}.st b{display:block;font-size:34px;font-weight:900;color:var(--a2)}.st small{color:var(--mut)}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.c{position:relative;background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:22px;overflow:hidden;transition:transform .35s,border-color .35s}
+.c::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0),color-mix(in srgb,var(--a1) 22%,transparent),transparent);opacity:0;transition:.3s;pointer-events:none}
+.c:hover{transform:translateY(-6px);border-color:var(--a1)}.c:hover::before{opacity:1}
+.c h3{margin:0 0 6px;font-size:20px}.c p{margin:0;color:var(--mut)}.n{font-size:44px;font-weight:900;line-height:1;color:var(--a1);opacity:.9}
+.q{font-size:clamp(22px,3.4vw,38px);font-weight:800;line-height:1.5;padding:34px;border-radius:28px;background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 18%,var(--card)),var(--card));border:1px solid var(--bd)}
+.btn{font:inherit;font-weight:700;border:0;cursor:pointer;color:#fff;background:linear-gradient(90deg,var(--a1),var(--a2));padding:10px 26px;border-radius:99px;transition:.25s}.btn:hover{transform:scale(1.06)}
+#tm{font-size:40px;font-weight:900;font-variant-numeric:tabular-nums;margin:0 16px;vertical-align:middle}
+.ag{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:34px}
+.ag .c{text-align:center}.ag b{font-size:30px;color:var(--a2);display:block}
+.ar{display:flex;gap:12px;flex-wrap:wrap}
+.ar .c{flex:1 1 150px;text-align:center;padding:20px 12px}.ar .c span{font-size:13px;color:var(--mut)}
+.ab{display:flex;height:54px;border-radius:99px;overflow:hidden;margin:26px 0;border:1px solid var(--bd);font-weight:800;color:#fff}
+.ab i{display:flex;align-items:center;justify-content:center;font-style:normal;width:0;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}.ab.in i:first-child{width:60%;background:var(--a4)}.ab.in i:last-child{width:40%;background:var(--a1)}
+.tb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tb button{font:inherit;font-weight:700;padding:10px 22px;border-radius:99px;border:1px solid var(--bd);background:var(--card);color:var(--fg);cursor:pointer;transition:.25s}
+.tb button.on{background:var(--a1);color:#fff;border-color:var(--a1);transform:scale(1.07)}
+#pp{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;animation:pop .5s}@keyframes pop{from{opacity:0;transform:translateY(16px)}}
+#pp .c b{color:var(--a2);font-size:13px;display:block}#pp .c p{color:var(--fg);font-size:18px;font-weight:600}
+.dk{display:grid;gap:10px;margin:24px 0}.dk div{display:grid;grid-template-columns:150px 1fr;border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--bd);transition:.35s;cursor:default}
+.dk div:hover{transform:translateX(-10px);border-color:var(--a3)}.dk b{padding:16px;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;text-align:center}.dk span{padding:16px;direction:ltr;text-align:left}
+.sh{direction:ltr;border-radius:18px;overflow:auto;border:1px solid var(--bd);background:var(--card);margin-top:22px}.sh table{border-collapse:collapse;width:100%;font-size:14px;min-width:620px}
+.sh th{background:#117a4a;color:#fff;text-align:left;padding:10px 14px}.sh td{padding:10px 14px;border-top:1px solid var(--bd)}.sh tr:hover td{background:color-mix(in srgb,var(--a2) 14%,transparent)}
+.md{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:24px}
+.md .c{text-align:center;border-style:dashed}.md b{display:block;font-size:20px}.md span{color:var(--a2);font-weight:700}
+.cd{direction:ltr;text-align:left;background:#0b0a1a;color:#e8e6ff;border-radius:20px;padding:22px;font-family:Consolas,Menlo,monospace;font-size:14px;overflow:auto}
+.cd p{margin:6px 0;cursor:pointer;display:flex;gap:18px;flex-wrap:wrap;padding:4px 8px;border-radius:8px;transition:.2s}.cd p:hover{background:#ffffff14}.cd em{color:#7d79b3;font-style:normal}.cd u{text-decoration:none;color:var(--a3)}
+.tip{margin-top:18px;padding:18px 22px;border-radius:18px;border-right:5px solid var(--a1);background:color-mix(in srgb,var(--a1) 12%,var(--card))}
+.pg{height:10px;border-radius:9px;background:var(--bd);overflow:hidden;margin:6px 0 22px}.pg i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a3),var(--a2));transition:width .5s}
+.lb{display:flex;gap:14px;align-items:flex-start;padding:14px 18px;margin-bottom:10px;border-radius:16px;background:var(--card);border:1px solid var(--bd);cursor:pointer;transition:.3s}
+.lb:hover{border-color:var(--a2)}.lb.d{opacity:.55;text-decoration:line-through}.lb s{flex:none;width:28px;height:28px;border-radius:9px;border:2px solid var(--a2);display:grid;place-items:center;text-decoration:none;font-weight:900;color:#fff;transition:.3s}.lb.d s{background:var(--a3);border-color:var(--a3)}
+.qz{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}.qz h3{font-size:18px;margin:0 0 12px}.qz button{display:block;width:100%;text-align:start;font:inherit;padding:10px 14px;margin-bottom:8px;border-radius:12px;border:1px solid var(--bd);background:transparent;color:var(--fg);cursor:pointer;transition:.2s}
+.qz button:hover:not(:disabled){border-color:var(--a1);transform:translateX(-4px)}.qz button.ok{background:var(--a3);color:#102000;border-color:var(--a3)}.qz button.no{background:var(--a4);color:#fff;border-color:var(--a4)}
+#sc{font-size:22px;font-weight:800;margin-top:20px}
+footer{text-align:center;padding:50px 5vw;color:var(--mut);border-top:1px solid var(--bd)}
+@media(max-width:640px){.dk div{grid-template-columns:1fr}section{padding:70px 5vw}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav><b>Data Thinking</b><a href="#ask">البداية</a><a href="#role">الدور</a><a href="#process">العملية</a><a href="#dikw">الداتا</a><a href="#nile">NileCart</a><a href="#lab">اللاب</a><a href="#quiz">الكويز</a><button id="th" aria-label="theme">◐</button></nav>
+
+<section id="top"><div class="o o1"></div><div class="o o2"></div><div class="o o3"></div>
+<div class="w rv"><div class="k">مقدمة في تفكير المحللين · فيها لاب عملي</div>
+<h1>فكّر زي الـ<br><span class="gt">Data Analyst</span></h1>
+<p class="sub">تحليل البيانات مش أدوات في الأول، دي أسئلة وأدلة وقرارات. اتعرّف على KarnakGear، الشركة اللي هتشتغل على بياناتها طول الكورس.</p>
+<div class="ch"><span>من Excel لداشبوردات Power BI</span><span>🧪 لاب عملي</span></div>
+<div class="st"><div><b data-n="3860">0</b><small>سطر أوردر</small></div><div><b data-n="38" data-s="م">0</b><small>جنيه إيرادات</small></div><div><b data-n="5">0</b><small>جداول مرتبطة</small></div><div><b data-n="640">0</b><small>عميل</small></div></div></div></section>
+
+<section id="ask"><div class="w"><div class="k rv">سؤال البداية</div>
+<div class="q rv">🤔 مدير KarnakGear بيقول: “الطلبات زادت 24% السنة دي — إنجاز!” إيه الـ 3 أسئلة اللي هتسألها قبل ما تصدّق؟</div>
+<p class="rv" style="margin-top:22px"><button class="btn" id="tb">ابدأ العد: دقيقتين</button><span id="tm">2:00</span><span class="sub">اتناقشوا، مفيش إجابة غلط!</span></p>
+<h2 class="rv" style="margin-top:70px">في آخر المحاضرة <span class="gt">هتقدر</span></h2><div class="gr" id="gl"></div>
+</div></section>
+
+<section id="role"><div class="w"><div class="k rv">الجزء 1</div><h2 class="rv">الـ Data Analyst بيعمل إيه <span class="gt">بالظبط؟</span></h2>
+<p class="sub rv">بيحوّل أسئلة البزنس لإجابات عليها أدلة من الداتا. الناتج قرار، مش Chart.</p>
+<div class="ab rv"><i>60% تجهيز داتا</i><i>40% تحليل وشرح</i></div>
+<div class="ar" id="fl"></div>
+<div class="tip rv"><b>💼 سوق الشغل في مصر:</b> البنوك وشركات الاتصالات والتجارة الإلكترونية والمصانع وسلاسل المحلات بتدوّر على Data Analyst وBI Analyst. المطلوب غالبًا: Excel وPower BI وSQL ومهارة التواصل. الأدوات: Excel وPower BI وSQL وPython، ودلوقتي الـ AI.</div></div></section>
+
+<section id="process"><div class="w"><div class="k rv">الجزء 2</div><h2 class="rv">عملية التحليل: <span class="gt">Ask → Prepare → Analyze → Share</span></h2>
+<div class="tb rv" id="tabs"></div><div id="pp"></div></div></section>
+
+<section id="dikw"><div class="w"><div class="k rv">الجزء 3</div><h2 class="rv">داتا، معلومة، <span class="gt">Insight</span></h2>
+<p class="sub rv">الداتا = حقايق خام (بيعة = صف). المعلومة = داتا منظمة. الـ Insight = المعنى + ليه مهم + نعمل إيه. المديرين بيدفعوا تمن الـ Insights مش الجداول.</p>
+<div class="dk rv"><div><b style="background:var(--a1)">Wisdom / Decision</b><span>Cap deep discounts at 20%</span></div><div><b style="background:#0f9d8a">Insight</b><span>Discounts above 25% erase the margin without lifting units per order</span></div><div><b style="background:#d97706">Information</b><span>Average margin by discount level, 2024</span></div><div><b style="background:#7c3aed">Data</b><span>3,860 order lines: units, price, discount, cost</span></div></div>
+<div class="tip rv"><b>🏷️ نفس الرقم، 3 مستويات.</b> داتا: أوردر KG-318244، 2024-12-06، خيمة Camping، خصم 30%. معلومة: أوردرات 2024 اللي عليها خصم 30% هامش ربحها حوالي 2%. Insight: عروض الجمعة البيضا الكبيرة مزوّدتش عدد القطع في الأوردر، يعني خسرنا هامش من غير مكسب. نقترح حد أقصى 20% في الموسم الجاي.</div></div></section>
+
+<section id="nile"><div class="w"><div class="k rv">الجزء 4 و5</div><h2 class="rv">اتعرّف على <span class="gt">KarnakGear</span> — شركتنا في الكورس ده</h2>
+<p class="sub rv">معدات رياضة وكامبينج، 4 فروع + متجر Online. 3,860 سطر أوردر على 2023–2024 (حوالي 38 مليون جنيه). فيه قصص مستخبية مستنياك تكتشفها.</p>
+<div class="sh rv"><table><tr><th>OrderID</th><th>OrderDate</th><th>ClientID</th><th>ItemID</th><th>ShopID</th><th>Units</th><th>ListPrice</th><th>Discount</th><th>NetRevenue</th></tr>
+<tr><td>KG-310008</td><td>2023-03-02</td><td>K0412</td><td>G007</td><td>B02</td><td>3</td><td>650</td><td>0%</td><td>1,950</td></tr><tr><td>KG-310031</td><td>2023-03-02</td><td>K0098</td><td>G012</td><td>B04</td><td>1</td><td>3,200</td><td>15%</td><td>2,720</td></tr><tr><td>KG-310057</td><td>2023-03-03</td><td>K0731</td><td>G003</td><td>B01</td><td>2</td><td>1,400</td><td>10%</td><td>2,520</td></tr><tr><td>KG-310090</td><td>2023-03-03</td><td>K0265</td><td>G019</td><td>B03</td><td>1</td><td>9,800</td><td>25%</td><td>7,350</td></tr></table></div>
+<div class="md rv" id="md"></div>
+<div class="sh rv"><table><tr><th>Shop</th><th>Branch</th><th>City</th><th>Type</th></tr><tr><td>B01</td><td>Heliopolis</td><td>Cairo</td><td>Mall</td></tr><tr><td>B02</td><td>Dokki</td><td>Giza</td><td>Street</td></tr><tr><td>B03</td><td>Sidi Gaber</td><td>Alexandria</td><td>Mall</td></tr><tr><td>B04</td><td>Tanta</td><td>Tanta</td><td>Street</td></tr><tr><td>B05</td><td>Online (karnakgear.com)</td><td>All Egypt</td><td>Online</td></tr></table></div>
+<h2 class="rv" style="margin-top:60px">اقرا الـ Dataset <span class="gt">زي المحترفين</span></h2>
+<p class="sub rv">الصف = سجل، والعمود = حقل. أعمدة الـ Key (ID) بتربط الجداول. الـ Fact = أحداث، والـ Dimensions = وصف. اقرا الـ Data Dictionary الأول دايمًا.</p>
+<div class="cd rv" id="cd"></div>
+<div class="tip rv"><b>💡 تخيّلها كده:</b> الـ Data Dictionary زي مفتاح الخريطة. من غيره، الخط الأزرق ممكن يكون نهر أو طريق سريع، وتلاقي نفسك سايق في النيل. <small>(دوس على أي معادلة تتنسخ)</small></div></div></section>
+
+<section id="lab"><div class="w"><div class="k rv">اللاب العملي</div><h2 class="rv">🧪 أول يوم في <span class="gt">KarnakGear</span></h2>
+<p class="sub rv">الهدف: تعمل Profile لملف KarnakGear وتجاوب 6 أسئلة بداية بالفلاتر والـ Total Row ومعادلات بسيطة.</p>
+<div class="pg rv"><i id="pb"></i></div><div id="lb"></div>
+<div class="tip rv" id="ck" style="display:none">✅ <b>تعرف إنك خلّصت لما</b> شيت الـ Overview فيه 5 معادلات، وجاوبت س1–س6 وكل رقم عندك وراه فلتر أو معادلة تثبته.</div>
+<h2 style="margin-top:70px" class="rv">📝 تكليف: ملف قرارات مشروعي</h2>
+<div class="gr rv"><div class="c"><div class="n">1</div><p>اختار مشروع صغير تعرفه (جيم، مخبز، مركز دروس). اكتب 5 قرارات صاحبه بياخدها كل شهر.</p></div><div class="c"><div class="n">2</div><p>لكل قرار حدد الداتا اللي تساعده (أنهي جدول، وأنهي أعمدة).</p></div><div class="c"><div class="n">3</div><p>اكتب مثال واحد داتا ← معلومة ← Insight للمشروع ده.</p></div></div>
+<p class="sub rv">📦 التسليم: صفحة واحدة (Word/PDF) أو OneNote.</p></div></section>
+
+<section id="quiz"><div class="w"><div class="k rv">اختبر نفسك</div><h2 class="rv">Quick Check ❓</h2><div class="qz" id="qz"></div><div id="sc"></div>
+<h2 style="margin-top:80px" class="rv">📌 أهم النقاط</h2>
+<div class="gr" id="rc"></div></div></section>
+
+<footer>أسئلة؟ 🙋 الخطوة الجاية: أنواع الداتا والأخطاء الشائعة وإزاي تسأل أسئلة بزنس كويسة.</footer>
+
+<script>
+const $=s=>document.querySelector(s),L=(a,f)=>a.map(f).join('');
+const goals=['توصف الـ Data Analyst بيعمل إيه كل يوم','تستخدم الـ 4 خطوات: Ask وPrepare وAnalyze وShare','تفرّق بين الداتا والمعلومة والـ Insight','تقرا Dataset: صفوف وأعمدة وجداول ومفاتيح','تستكشف ملف KarnakGear والـ Data Dictionary بتاعه','تجاوب أول أسئلة بالفلاتر والـ Total Row'];
+$('#gl').innerHTML=L(goals,(g,i)=>`<div class="c rv"><div class="n">${i+1}</div><p>${g}</p></div>`);
+$('#fl').innerHTML=L([['Ask','Understand the business question'],['Collect','Find the right data sources'],['Clean','Fix errors, duplicates, types'],['Analyze','Formulas, Pivots, measures'],['Visualize','Charts & dashboards'],['Explain','Insight + recommendation']],(a,i)=>`<div class="c rv"><div class="n">${i+1}</div><h3>${a[0]}</h3><span style="direction:ltr;display:block;color:var(--mut)">${a[1]}</span></div>`);
+const ps=[['Ask','the question','الإجابة دي هتساعد في أنهي قرار؟','محتاجين نقرر إيه؟','فرع طنطا يستاهل نزود له مخزون الشتا؟'],['Prepare','the data','لاقي الداتا ونضّفها وافهمها','الداتا كاملة وصح؟','صلّح أسماء أصناف مكتوبة بـ 4 طرق مختلفة'],['Analyze','the numbers','احسب وقارن ودوّر على Patterns','الأرقام بتقول إيه؟','مبيعات فرع طنطا أقل بحوالي 18% من نفس الفترة السنة اللي فاتت'],['Share','the story','احكي القصة واقترح إجراء','يعني إيه؟ وهنعمل إيه؟','داشبورد بسيط + 3 توصيات تتقال في 5 دقايق'],['Act','the decision','القرار بيتاخد، وبعدين بنلف تاني من Ask','القرار اتنفذ؟ النتيجة إيه؟','تنفيذ التوصية وقياس أثرها']];
+$('#tabs').innerHTML=L(ps,(p,i)=>`<button data-i="${i}">${i+1}. ${p[0]}</button>`);
+function sp(i){const p=ps[i];document.querySelectorAll('#tabs button').forEach((b,j)=>b.classList.toggle('on',i==j));$('#pp').innerHTML=`<div class="c"><b>${p[1]}</b><p>${p[2]}</p></div><div class="c"><b>السؤال المهم</b><p>${p[3]}</p></div><div class="c"><b>مثال من KarnakGear</b><p>${p[4]}</p></div>`}
+$('#tabs').onclick=e=>{if(e.target.dataset.i)sp(+e.target.dataset.i)};sp(0);
+$('#md').innerHTML=L([['Orders','3,860 rows'],['Items','18 products'],['Shops','5 shops'],['Clients','640 people'],['Refunds','143 rows']],a=>`<div class="c"><b>${a[0]}</b><span>${a[1]}</span></div>`);
+const fm=[['=ROWS(tblOrders)','how many order lines'],['=MIN(tblOrders[OrderDate])','earliest order (format as date)'],['=MAX(tblOrders[OrderDate])','latest order'],['=SUM(tblOrders[NetRevenue])','total revenue (EGP)'],['=COUNTA(UNIQUE(tblOrders[ClientID]))','unique clients who ordered']];
+$('#cd').innerHTML='<em>// Excel formula: quick profile of tblOrders</em>'+L(fm,f=>`<p data-f="${f[0]}"><u>${f[0]}</u><em>→ ${f[1]}</em></p>`);
+$('#cd').onclick=e=>{const p=e.target.closest('p');if(!p)return;try{navigator.clipboard.writeText(p.dataset.f)}catch(x){}const u=p.firstChild,t=u.textContent;u.textContent='✓ copied';setTimeout(()=>u.textContent=t,900)};
+const ls=['حمّل فولدر Project Files وافتح KarnakGear_Data.xlsx واقرا شيت Dictionary الأول.','لكل شيت اكتب: الـ Grain، وعدد الصفوف، وعمود الـ Key (استخدم =ROWS() وCtrl+↓).','في شيت جديد اسمه Overview اكتب الـ 5 معادلات بتوع الـ Profile.','س1: إجمالي NetRevenue في 2024؟ (فلتر 2024 على OrderDate، Sum ← Total Row)','س2: كام سطر أوردر جه من المتجر الـ Online (B05)؟','س3: إيه أرخص صنف في شيت Items؟','س4: أنهي شهر في 2024 كان أضعف في المبيعات؟ (فلتر بالشهر وقارن الـ Totals)','س5: كام استرجاع في شيت Refunds؟ وأنهي سبب بيتكرر أكتر؟','س6: اكتب 3 أسئلة Ask نفسك تجاوب عليها عن KarnakGear في آخر الكورس.'];
+let dn=[];try{dn=JSON.parse(localStorage.getItem('lab1')||'[]')}catch(e){}
+function rl(){$('#lb').innerHTML=L(ls,(t,i)=>`<div class="lb rv in${dn.includes(i)?' d':''}" data-i="${i}"><s>${dn.includes(i)?'✓':''}</s><span>${t}</span></div>`);$('#pb').style.width=dn.length/ls.length*100+'%';$('#ck').style.display=dn.length==ls.length?'block':'none'}
+$('#lb').onclick=e=>{const r=e.target.closest('.lb');if(!r)return;const i=+r.dataset.i;dn=dn.includes(i)?dn.filter(x=>x!=i):[...dn,i];try{localStorage.setItem('lab1',JSON.stringify(dn))}catch(x){}rl()};rl();
+const qs=[['الترتيب الصح لعملية التحليل...',['Share → Ask → Analyze → Prepare','Ask → Prepare → Analyze → Share','Prepare → Share → Ask → Analyze','Analyze → Ask → Share → Prepare'],1],['“مبيعات فرع طنطا نزلت 18% عشان الزباين قلّوا؛ ركّز الحملة الإعلانية هناك” ده...',['داتا','معلومة','Insight ومعاه توصية','عمود'],2],['في tblOrders، الصف الواحد بيمثّل...',['عميل واحد','سطر أوردر واحد','شهر واحد','فرع واحد'],1],['أنهي عمود بيربط Orders بـ Items؟',['NetRevenue','ItemID','Units','Channel'],1],['أول حاجة تقراها في Dataset جديدة؟',['الـ Data Dictionary','آخر صف','الألوان','ولا حاجة'],0],['=COUNTA(UNIQUE(tblOrders[ClientID])) بترجّع...',['إجمالي المبيعات','عدد العملاء المختلفين','أول عميل','Error'],1]];
+let sc=0,an=0;
+$('#qz').innerHTML=L(qs,(q,i)=>`<div class="c rv" data-q="${i}"><h3>${i+1}. ${q[0]}</h3>${L(q[1],(o,j)=>`<button data-j="${j}">${'ABCD'[j]}) ${o}</button>`)}</div>`);
+$('#qz').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const c=b.closest('.c'),q=qs[+c.dataset.q],j=+b.dataset.j;c.querySelectorAll('button').forEach((x,k)=>{x.disabled=true;if(k==q[2])x.classList.add('ok')});if(j==q[2])sc++;else b.classList.add('no');an++;$('#sc').innerHTML=`النتيجة: <span class="gt">${sc} / ${qs.length}</span>${an==qs.length?(sc==qs.length?' 🔥 ممتاز!':' 👏 كمّل!'):''}`};
+$('#rc').innerHTML=L(['الـ Analyst بيحوّل أسئلة البزنس لقرارات مبنية على أدلة.','العملية: Ask ← Prepare ← Analyze ← Share (وتلف تاني).','داتا ← معلومة ← Insight ← قرار.','اعمل Profile لأي Dataset: الـ Grain والحجم والمفاتيح والأرقام والشكوك.','KarnakGear: 5 جداول مرتبطة، 2023–2024، 4 فروع + متجر Online.'],(t,i)=>`<div class="c rv"><div class="n">${i+1}</div><p>${t}</p></div>`);
+// motion
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv,.ab').forEach(el=>io.observe(el));
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,n=+el.dataset.n,s=el.dataset.s||'',t0=performance.now();(function f(t){const p=Math.min((t-t0)/1600,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3))).toLocaleString('en')+s;if(p<1)requestAnimationFrame(f)})(t0);co.unobserve(el)}));
+document.querySelectorAll('[data-n]').forEach(el=>co.observe(el));
+addEventListener('scroll',()=>{$('#bar').style.width=scrollY/(document.documentElement.scrollHeight-innerHeight)*100+'%'},{passive:true});
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.c');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}});
+let T=null;$('#tb').onclick=()=>{clearInterval(T);let s=120;$('#tm').textContent='2:00';T=setInterval(()=>{s--;$('#tm').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s<=0){clearInterval(T);$('#tm').textContent='⏰ خلص الوقت!'}},1000)};
+$('#th').onclick=()=>{const d=document.documentElement,dark=d.dataset.theme?d.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;d.dataset.theme=dark?'light':'dark'};
+</script>
+</body>
+</html>
